@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Framework pracy z AI w GearLoot: kontekst, zasady, automatyczne bramki i decyzja człowieka">
+<defs><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="960" height="520" fill="#ffffff"/>
+<text x="480" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Jak AI pisze kod w GearLoot</text>
+<text x="480" y="56" text-anchor="middle" fill="#475569">agent dostaje kontekst i zasady, automat sprawdza wynik, a człowiek decyduje</text>
+<rect x="20" y="82" width="290" height="300" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="165" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">1. Kontekst</text>
+<g fill="#334155"><text x="40" y="140">AGENTS.md w każdej warstwie:</text><text x="40" y="162">główny + 10 katalogów</text><text x="40" y="184">(views, stores, services, routes…)</text><text x="40" y="214">ARCHITECTURE.md: jak zbudowane</text><text x="40" y="236">ROADMAP.md: co zostało</text><text x="40" y="266">Agent czyta tylko plik</text><text x="40" y="288">warstwy, nad którą pracuje,</text><text x="40" y="310">zamiast całego repo.</text></g>
+<text x="40" y="352" fill="#1e3a8a" font-size="13">CLAUDE.md tylko wskazuje na AGENTS.md:</text><text x="40" y="370" fill="#1e3a8a" font-size="13">jedno źródło dla różnych narzędzi AI</text>
+<rect x="335" y="82" width="290" height="300" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+<text x="480" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#7c2d12">2. Zasady</text>
+<g fill="#334155"><text x="355" y="140">Najpierw plan, kod dopiero</text><text x="355" y="162">po wyraźnej zgodzie człowieka</text><text x="355" y="192">Agent edytuje pliki,</text><text x="355" y="214">commit robi człowiek</text><text x="355" y="244">Najpierw API Hono i Bun,</text><text x="355" y="266">nowa biblioteka z uzasadnieniem</text><text x="355" y="296">Sekrety nigdy w rozmowie</text><text x="355" y="326">Dla każdego obszaru wskazane</text><text x="355" y="348">kryteria jakości (skille)</text></g>
+<rect x="650" y="82" width="290" height="300" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+<text x="795" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">3. Automatyczne bramki</text>
+<g fill="#334155"><text x="670" y="140">przed commitem: typecheck</text><text x="670" y="170">testy architektury:</text><text x="670" y="192">13 reguł zależności warstw</text><text x="670" y="222">przed pushem, 6 kroków:</text><text x="670" y="244">roadmapa, typy, build,</text><text x="670" y="266">migracja, testy, seed</text><text x="670" y="296">CI na GitHub Actions</text><text x="670" y="326">roadmapa sama odhacza</text><text x="670" y="348">punkty na podstawie kodu</text></g>
+<g stroke="#334155" stroke-width="2" marker-end="url(#d)"><line x1="310" y1="232" x2="333" y2="232"/><line x1="625" y1="232" x2="648" y2="232"/></g>
+<rect x="20" y="408" width="920" height="92" rx="12" fill="#fefce8" stroke="#facc15"/>
+<text x="480" y="436" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">4. Człowiek</text>
+<text x="480" y="462" text-anchor="middle" fill="#334155">czyta różnicę, uruchamia aplikację i robi commit. Prompt może zostać zignorowany, a test i hook nie:</text>
+<text x="480" y="484" text-anchor="middle" fill="#334155">dlatego najważniejsze zasady są zapisane jako kod, który zatrzyma złą zmianę.</text>
+</svg>

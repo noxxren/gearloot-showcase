@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Jedno zapytanie: dodanie oferty sprawdzane tym samym schematem Zod w przeglądarce i na serwerze">
+<defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="480" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Jedno zapytanie: dodanie oferty</text>
+<text x="480" y="56" text-anchor="middle" fill="#475569">ten sam schemat Zod sprawdza dane w przeglądarce i na serwerze</text>
+<g fill="#ffffff" stroke-width="1.5">
+<rect x="20" y="90" width="160" height="96" rx="10" stroke="#3b82f6"/><rect x="205" y="90" width="160" height="96" rx="10" stroke="#3b82f6"/><rect x="390" y="90" width="160" height="96" rx="10" stroke="#22c55e"/><rect x="575" y="90" width="160" height="96" rx="10" stroke="#22c55e"/><rect x="760" y="90" width="180" height="96" rx="10" stroke="#22c55e"/></g>
+<g text-anchor="middle"><text x="100" y="116" font-weight="700">Formularz</text><text x="100" y="138" fill="#475569">vee-validate</text><text x="100" y="158" fill="#6d28d9">createListingSchema</text>
+<text x="285" y="116" font-weight="700">Store → Service</text><text x="285" y="138" fill="#475569">Pinia, axios</text><text x="285" y="158" fill="#475569">typ CreateListingRequest</text>
+<text x="470" y="116" font-weight="700">Route</text><text x="470" y="138" fill="#475569">POST /api/listings</text><text x="470" y="158" fill="#475569">auth, 12 na godzinę</text>
+<text x="655" y="116" font-weight="700">Controller</text><text x="655" y="138" fill="#475569">safeParse</text><text x="655" y="158" fill="#6d28d9">createListingSchema</text>
+<text x="850" y="116" font-weight="700">Service + SQL</text><text x="850" y="138" fill="#475569">transakcja, limity planu</text><text x="850" y="158" fill="#475569">status: do moderacji</text></g>
+<g stroke="#334155" stroke-width="2" marker-end="url(#c)"><line x1="180" y1="138" x2="203" y2="138"/><line x1="365" y1="138" x2="388" y2="138"/><line x1="550" y1="138" x2="573" y2="138"/><line x1="735" y1="138" x2="758" y2="138"/></g>
+<rect x="20" y="214" width="920" height="2" fill="#e2e8f0"/>
+<text x="20" y="246" font-size="16" font-weight="700" fill="#0f172a">Odpowiedź ma jeden kształt</text>
+<rect x="20" y="262" width="440" height="62" rx="10" fill="#f0fdf4" stroke="#86efac"/><text x="40" y="288" font-family="Consolas, monospace" fill="#14532d">{ success: true, data: { … } }</text><text x="40" y="310" fill="#475569">typ odpowiedzi też pochodzi z @gearloot/shared</text>
+<rect x="500" y="262" width="440" height="62" rx="10" fill="#fef2f2" stroke="#fca5a5"/><text x="520" y="288" font-family="Consolas, monospace" fill="#7f1d1d">{ error: { code, message: 'errors.*' } }</text><text x="520" y="310" fill="#475569">klucz tłumaczenia, a nie gotowy tekst</text>
+<text x="20" y="362" fill="#334155"><tspan font-weight="700">Dlaczego tak:</tspan> zmiana pola w schemacie od razu psuje typecheck po obu stronach, więc frontend i backend</text>
+<text x="20" y="384" fill="#334155">nie mogą się rozjechać. Komunikat błędu tłumaczy frontend (PL/EN), a serwer zwraca tylko stały kod.</text>
+</svg>

@@ -2,7 +2,7 @@
 
 **Marketplace dla społeczności LARP, rekonstrukcji historycznych i cosplayu, w którym nowe oferty ocenia model AI, a wątpliwe trafiają do człowieka.**
 
-Projekt własny full-stack: Vue 3, Bun, Hono, PostgreSQL, n8n i model GLM. Kod powstaje z pomocą agentów AI, według zasad zapisanych w repo.
+Projekt własny full-stack: Vue 3, Bun, Hono, PostgreSQL, n8n i model GLM. Kod piszą agenci AI według zasad i automatycznych kontroli, które zaprojektowałem w repo ([jak to działa](#jak-ai-pisze-tu-kod)).
 
 ## Moderacja ofert przez AI
 
@@ -38,15 +38,21 @@ flowchart LR
 
 ## Architektura
 
-```mermaid
-flowchart LR
-  U[Vue 3 + Pinia] -->|REST| S[Bun + Hono]
-  S --> P[(PostgreSQL)]
-  N[n8n] -->|kolejka i werdykt| S
-  N --> M[Model GLM]
-  Z[Wspólne typy i schematy Zod] -.-> U
-  Z -.-> S
-```
+![Architektura GearLoot: frontend i backend łączy wspólny pakiet typów i schematów](docs/architektura.svg)
+
+- **Monorepo TypeScript** na Bun: `apps/client`, `apps/server`, `apps/database` i `packages/shared`.
+- **Warstwy po obu stronach:** View → Store → Service na froncie oraz Route → Controller → Service na backendzie. Żadna warstwa nie sięga do warstwy wyżej.
+- **Wspólny kontrakt:** `@gearloot/shared` trzyma typy, schematy Zod i kody błędów. Korzysta z niego 154 plików frontendu i 56 backendu.
+
+### Jedno zapytanie od formularza do bazy
+
+![Dodanie oferty: ten sam schemat Zod w przeglądarce i na serwerze](docs/przeplyw.svg)
+
+| Decyzja | Dlaczego | Cena |
+|---|---|---|
+| Jeden pakiet typów i schematów dla obu stron | Zmiana pola od razu psuje typecheck tam, gdzie trzeba poprawić kod | Front i back muszą być w jednym repo |
+| Serwer zwraca kod błędu, a nie tekst | Tłumaczenie PL/EN jest w jednym miejscu, na froncie | Każdy nowy błąd to nowy klucz |
+| Czysty SQL zamiast ORM | Pełna kontrola nad blokadami i transakcjami | Więcej kodu przy prostych zapytaniach |
 
 | Warstwa | Technologie |
 |---|---|
@@ -56,6 +62,19 @@ flowchart LR
 | Bezpieczeństwo | Argon2id, ciasteczka HttpOnly, szyfrowanie danych osobowych AES-256-GCM |
 | Wdrożenie | Docker, GitHub Actions, osobne środowiska dev i prod |
 | Testy | ponad 600 testów, uruchamianych przed pushem i w CI |
+
+## Jak AI pisze tu kod
+
+![Framework pracy z AI: kontekst, zasady, automatyczne bramki i człowiek](docs/ai-framework.svg)
+
+Agent AI szybko pisze kod, ale łatwo łamie zasady, których nie widzi. Dlatego repo ma własny prototyp frameworka do pracy z agentami:
+
+1. **Kontekst w każdej warstwie.** Główny `AGENTS.md` i 10 plików przy katalogach (views, stores, services, routes…). Agent czyta zasady miejsca, w którym pracuje.
+2. **Zasady pracy.** Najpierw plan, kod dopiero po zgodzie. Agent edytuje, a commit robi człowiek. Najpierw natywne API Hono i Bun, nowa biblioteka tylko z uzasadnieniem.
+3. **Automatyczne bramki.** Test architektury z 13 regułami zależności, `typecheck` przed commitem, 6 kroków przed pushem i CI. Roadmapa sama odhacza punkty na podstawie kodu.
+4. **Człowiek na końcu.** Przegląda zmianę, uruchamia aplikację i decyduje.
+
+**Najważniejsza lekcja:** prompt można zignorować, a test i hook nie. Dlatego zasady, które naprawdę muszą obowiązywać, są zapisane jako kod.
 
 ## Stan
 
