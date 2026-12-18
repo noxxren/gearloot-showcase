@@ -4,6 +4,8 @@
 
 Projekt własny full-stack: Vue 3, Bun, Hono, PostgreSQL, n8n i model GLM. Kod piszą agenci AI według zasad i automatycznych kontroli, które zaprojektowałem w repo ([jak to działa](#jak-ai-pisze-tu-kod)).
 
+**Wersja testowa:** [dev.gearloot.pl](https://dev.gearloot.pl/), z danymi przykładowymi.
+
 ## Moderacja ofert przez AI
 
 Sprzedawca dodaje ofertę „miecz”. Pianka na LARP jest w porządku, a ostra broń już nie. Model czyta opis, ogląda zdjęcia i wydaje jeden z trzech werdyktów.
@@ -74,11 +76,34 @@ Agent AI szybko pisze kod, ale łatwo łamie zasady, których nie widzi. Dlatego
 3. **Automatyczne bramki.** Test architektury z 13 regułami zależności, `typecheck` przed commitem, 6 kroków przed pushem i CI. Roadmapa sama odhacza punkty na podstawie kodu.
 4. **Człowiek na końcu.** Przegląda zmianę, uruchamia aplikację i decyduje.
 
+### Dlaczego tyle plików AGENTS.md
+
+Każdy plik opisuje strukturę i zasady **jednej warstwy** i leży obok jej kodu:
+
+```text
+AGENTS.md                     zasady wspólne i mapa: który plik dla jakiego zadania
+├─ apps/client/AGENTS.md      View → Store → Service, dozwolone importy
+│  ├─ src/views/AGENTS.md     routing i widoki
+│  ├─ src/stores/AGENTS.md    wzorzec store'u Pinia
+│  ├─ src/services/AGENTS.md  wywołania API
+│  └─ src/components/AGENTS.md  komponenty UI
+├─ apps/server/AGENTS.md      Route → Controller → Service, format błędów, testy
+│  ├─ src/routes/AGENTS.md    endpointy i wzorzec kontrolera
+│  └─ src/services/AGENTS.md  logika biznesowa i SQL
+├─ apps/database/AGENTS.md    schemat bazy i migracje
+└─ packages/shared/AGENTS.md  typy, schematy Zod, stałe
+```
+
+- **Agent czyta tylko to, czego potrzebuje.** Przy zmianie w store'ach bierze plik główny, frontendu i store'ów, a nie zasady SQL czy migracji.
+- **Mniej tekstu to mniej pomyłek.** Model z krótkim, trafnym kontekstem rzadziej miesza zasady różnych warstw i taniej go uruchomić.
+- **Opis zmienia się razem z kodem,** w tym samym commicie, bo leży w tym samym katalogu.
+- **Cena:** każda zmiana struktury wymaga aktualizacji pliku, inaczej agent dostaje nieaktualne zasady.
+
 **Najważniejsza lekcja:** prompt można zignorować, a test i hook nie. Dlatego zasady, które naprawdę muszą obowiązywać, są zapisane jako kod.
 
 ## Stan
 
-Wersja beta działa na środowisku testowym. Produkcja przeszła próbne wdrożenie i czeka na premierę.
+Wersja beta działa na [środowisku testowym](https://dev.gearloot.pl/). Produkcja przeszła próbne wdrożenie i czeka na premierę.
 
 **Następne kroki w części AI:**
 
