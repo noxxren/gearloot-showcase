@@ -6,6 +6,20 @@ Projekt własny full-stack: Vue 3, Bun, Hono, PostgreSQL, n8n i model GLM. Kod p
 
 **Wersja testowa:** [dev.gearloot.pl](https://dev.gearloot.pl/), z danymi przykładowymi.
 
+## Założenia projektu
+
+| Założenie | Jak wygląda w kodzie |
+|---|---|
+| Jeden język w całym stosie | TypeScript na froncie, backendzie, w migracjach i we wspólnym pakiecie |
+| Jeden kontrakt API | Typy, schematy Zod i kody błędów w `@gearloot/shared`, używane po obu stronach |
+| Jasny kierunek zależności | View → Store → Service na froncie, Route → Controller → Service na backendzie |
+| Spójność danych przed wygodą | Czysty SQL bez ORM, transakcje i blokady `FOR UPDATE` tam, gdzie decyzje mogą się nałożyć |
+| Mało zależności | Najpierw natywne API Bun i Hono. Backend ma 8 bibliotek w produkcji |
+| Bezpieczeństwo domyślnie | Argon2id, ciasteczka HttpOnly, szyfrowanie danych osobowych, limity zapytań na trasach |
+| Dwa języki interfejsu | Serwer zwraca klucz błędu, a tekst PL/EN wyświetla frontend |
+| AI pomaga, człowiek decyduje | W moderacji ofert i przy pisaniu kodu ostatnie słowo ma człowiek |
+| Dokumentacja obok kodu | Każda warstwa ma `AGENTS.md` z zasadami dla ludzi i agentów AI |
+
 ## Moderacja ofert przez AI
 
 Sprzedawca dodaje ofertę „miecz”. Pianka na LARP jest w porządku, a ostra broń już nie. Model czyta opis, ogląda zdjęcia i wydaje jeden z trzech werdyktów.
@@ -73,7 +87,7 @@ Agent AI szybko pisze kod, ale łatwo łamie zasady, których nie widzi. Dlatego
 
 1. **Kontekst w każdej warstwie.** Główny `AGENTS.md` i 10 plików przy katalogach (views, stores, services, routes…). Agent czyta zasady miejsca, w którym pracuje.
 2. **Zasady pracy.** Najpierw plan, kod dopiero po zgodzie. Agent edytuje, a commit robi człowiek. Najpierw natywne API Hono i Bun, nowa biblioteka tylko z uzasadnieniem.
-3. **Automatyczne bramki.** Test architektury z 13 regułami zależności, `typecheck` przed commitem, 6 kroków przed pushem i CI. Roadmapa sama odhacza punkty na podstawie kodu.
+3. **Automatyczne bramki.** `typecheck` przed commitem, 6 kroków przed pushem (typy, build, migracja, testy) i CI. Roadmapa sama odhacza punkty na podstawie kodu.
 4. **Człowiek na końcu.** Przegląda zmianę, uruchamia aplikację i decyduje.
 
 ### Dlaczego tyle plików AGENTS.md
